@@ -6,8 +6,8 @@ _Prepared 26 November 2026._
 
 **Stack:** Next.js 14 (App Router) with Tailwind, hosted on Vercel (project `prabin-portfolio`, GitHub repo
 `pabin-pandey/prabin-portfolio`). The audit covered both the live site (every page crawled, JavaScript bundles
-decoded) and the repository source. The previous version is preserved in git history and tagged
-`v1-legacy-2026-11`; a crawl snapshot is in `archive/legacy-site-snapshot-2026-11-26.tar.gz` in the working copy.
+decoded) and the repository source. The previous version is preserved in git history and on the branch
+`backup/legacy-v1`.
 
 | Area | Finding |
 | --- | --- |
@@ -18,7 +18,7 @@ decoded) and the repository source. The previous version is preserved in git his
 | SEO | Good basics (titles, descriptions, sitemap). Missing: favicon (404 on every page), social-share image, canonical tags, unique titles on project pages (all reused the homepage title), structured data beyond basics. |
 | Accessibility | Lighthouse 83 on the homepage: unnamed buttons/links, low contrast. |
 | Performance | Already good (Lighthouse 95–100), ~190–210 KB JS per page. |
-| Links | Two different LinkedIn URLs in use; Streamlit app redirects visitors to a Streamlit sign-in page. |
+| Links | Two different LinkedIn URLs in use; Streamlit app (public) sleeps when idle, so visitors first see a “wake up” screen. |
 | Excel case studies | Checked against the actual workbooks in `public/excel-models/`: several descriptions did not match the files. “BMC Software” is actually *Benefits Management Company, Inc.* (a FIN 5637 case); “Altman Z-Score screening” is actually performance ratios and factor z-scores; the “IPO valuation” is a market-multiple valuation of *Family Markets, Inc.* with no DCF, dilution or cap table; the PE exit model exits in years 4–6 at 8x–11x (not 3–5 at 6x–10x, no strategic/SBO/IPO routes, no 3.2x MOIC); the LBO has no mezzanine; the intangibles model is relief-from-royalty only (no MPEEM). |
 | Repository hygiene | An unauthenticated `POST /api/save-image` route that writes files to disk was deployed (removed). Two `.docx` résumés were publicly downloadable (removed; the old `.docx` URL now redirects to the new PDF). Six “notebook-html” folders were labelled as ML projects (LSTM, XGBoost…) but contained copies of the FIN 5615 option-pricing notebooks (removed). Unused files: `server.log`, `preview-proxy.js`, a Tailwind config in two formats, a test image. |
 
@@ -102,14 +102,15 @@ supported in current versions of both, and `text-wrap` degrades gracefully.
 
 ## 5. Deployment status
 
-* The new site is pushed to branch `redesign-2026` of `pabin-pandey/prabin-portfolio`; Vercel builds a preview for
-  it automatically. Production (`main`) is unchanged until you merge.
+* The new site is pushed to branch `redesign-2026` of `pabin-pandey/prabin-portfolio`. Vercel built it successfully:
+  `https://prabin-portfolio-git-redesign-2026-pabin-pandeys-projects.vercel.app` (sign in to Vercel to view).
+  Production (`main`) is unchanged until you merge.
 * An earlier preview was also deployed to a **new, separate** Vercel project (delete it once you have merged):
   `https://prabinpandey-redesign-preview.vercel.app` (protected by Vercel login, not indexed).
   The live project `prabin-portfolio` and www.prabinpandey.com were not modified.
 * To go live: open the branch preview, then merge `redesign-2026` into `main` (or open and merge a pull request).
   `vercel.json` sets the framework to Next.js, so the live project’s settings do not need to change. To roll back,
-  redeploy the previous production deployment in Vercel or revert the merge — tag `v1-legacy-2026-11` marks the old site.
+  redeploy the previous production deployment in Vercel or revert the merge — branch `backup/legacy-v1` holds the old site.
 
 ## 6. Domain findings
 
@@ -138,6 +139,8 @@ supported in current versions of both, and `text-wrap` degrades gracefully.
 6. **Email** — `prabin.pandey@temple.edu` is the only published address. If alumni email may lapse, switch to a
    personal or custom-domain address in `content/site.ts` and `content/resume.json`.
 7. **Phone number** — kept on the PDF résumé (it was already there) but not on web pages.
-8. **Streamlit app** — make it public (Streamlit → app settings → Sharing) or it shows a sign-in page.
+8. **Streamlit app** — it is public but sleeps after inactivity (I woke it on 26 Nov). Visitors may see a short
+   wake-up screen. Also, its risk-profile panel labels 49.7% annualized volatility as “(Low)” — worth fixing in
+   the `portfolio-analytics-dashboard` repo.
 9. **GitHub profile bio** says “Open to Finance/FinTech roles” — consider aligning it with the new positioning.
 10. **Vercel account** — enable two-factor authentication; delete the temporary Vercel token after deployment.

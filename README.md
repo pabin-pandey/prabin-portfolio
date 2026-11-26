@@ -121,5 +121,5 @@ content/        all site content (edit here)
 lib/            SEO metadata and schema.org helpers
 public/         résumé PDFs, notebooks, images, icons, OG image, _headers/_redirects
 scripts/        résumé builder, asset generator, chart data, end-to-end tests
-(previous site: git tag v1-legacy-2026-11)
+(previous site: branch backup/legacy-v1)
 ```
