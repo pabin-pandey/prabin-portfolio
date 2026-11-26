@@ -1,3 +1,162 @@
 {
-  "framework": "nextjs"
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/excel-projects/lbo-sources-uses",
+      "destination": "/projects/lbo-sources-uses",
+      "permanent": true
+    },
+    {
+      "source": "/excel-projects/pe-exit-analysis",
+      "destination": "/projects/pe-exit-analysis",
+      "permanent": true
+    },
+    {
+      "source": "/excel-projects/amazon-valuation-model",
+      "destination": "/projects/amazon-valuation-model",
+      "permanent": true
+    },
+    {
+      "source": "/excel-projects/ipo-valuation-analysis",
+      "destination": "/projects/family-markets-valuation",
+      "permanent": true
+    },
+    {
+      "source": "/projects/ipo-valuation-analysis",
+      "destination": "/projects/family-markets-valuation",
+      "permanent": true
+    },
+    {
+      "source": "/excel-projects/bmc-financial-analysis",
+      "destination": "/projects/benefits-management-valuation",
+      "permanent": true
+    },
+    {
+      "source": "/projects/bmc-financial-analysis",
+      "destination": "/projects/benefits-management-valuation",
+      "permanent": true
+    },
+    {
+      "source": "/excel-projects/intangible-asset-valuation",
+      "destination": "/projects/intangible-asset-valuation",
+      "permanent": true
+    },
+    {
+      "source": "/projects/black-scholes-dividend-extension",
+      "destination": "/projects/black-scholes-options-pricing",
+      "permanent": true
+    },
+    {
+      "source": "/excel-projects/volatility-smile-analysis",
+      "destination": "/projects/volatility-smile-analysis",
+      "permanent": true
+    },
+    {
+      "source": "/excel-projects/equity-portfolio-z-scores",
+      "destination": "/projects/portfolio-performance-factor-exposures",
+      "permanent": true
+    },
+    {
+      "source": "/projects/equity-portfolio-z-scores",
+      "destination": "/projects/portfolio-performance-factor-exposures",
+      "permanent": true
+    },
+    {
+      "source": "/r-projects/capm-beta-regression",
+      "destination": "/projects/capm-beta-regression",
+      "permanent": true
+    },
+    {
+      "source": "/r-projects/time-series-ar-forecasting",
+      "destination": "/projects/time-series-ar-forecasting",
+      "permanent": true
+    },
+    {
+      "source": "/excel-projects",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/r-projects",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/r-projects/hypothesis-testing-financial",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/genai-projects/:slug",
+      "destination": "/projects/genai-finance-system",
+      "permanent": true
+    },
+    {
+      "source": "/resume/Prabin_Pandey_Resume_2026.docx",
+      "destination": "/resume/Prabin_Pandey_Resume.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/excel-projects/:slug",
+      "destination": "/projects/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/r-projects/:slug",
+      "destination": "/projects/:slug",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://public.tableau.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/resume/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ]
 }

@@ -1,0 +1,105 @@
+{
+  "_note": "Source for both /resume (web) and the PDF (scripts/build_resume.py). Run `npm run resume` after editing. scripts/test-site.mjs checks key facts against content/*.ts.",
+  "name": "Prabin Pandey",
+  "contact": {
+    "location": "Philadelphia, PA",
+    "phone": "835-207-9312",
+    "email": "prabin.pandey@temple.edu",
+    "linkedin": "linkedin.com/in/prabin-pandey-1482362b7",
+    "website": "www.prabinpandey.com"
+  },
+  "education": [
+    {
+      "institution": "Temple University, Fox School of Business",
+      "location": "Philadelphia, PA",
+      "degree": "Master of Science in Financial Analysis",
+      "date": "May 2026",
+      "gpa": "GPA: 3.98/4.00",
+      "bullets": [
+        "Honors: Dean’s Excellence Award; Beta Gamma Sigma International Business Honor Society (member)",
+        "Coursework: Corporate Value Management, Asset Pricing, Derivative Valuation, M&A Modeling, Private Equity and Credit, Financial Time Series, Machine Learning in Finance",
+        "CFA Program: Passed Level I (2026); Level II Candidate"
+      ]
+    },
+    {
+      "institution": "Tribhuvan University, Tribhuvan Multiple Campus",
+      "location": "Palpa, Nepal",
+      "degree": "Bachelor of Business Administration",
+      "date": "December 2023",
+      "gpa": "GPA: 3.81/4.00",
+      "bullets": [
+        "Valedictorian, Tribhuvan Multiple Campus; top performance in the 7th and 8th semesters"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "organization": "Flagship Financial Group (Flagship Credit Acceptance)",
+      "location": "",
+      "title": "Staff Accountant I — General Ledger, Treasury & Cash Management",
+      "date": "September 2026 – Present",
+      "bullets": [
+        "Built Excel VBA and scripting automations for recurring journal entry preparation and ERP import files, daily loan originations and payoff posting with account and amount validation; automation initiatives estimated to save ~500 hours annually",
+        "Reconcile approximately $2.8M–$4.7M in daily loan origination ACH activity across loan servicing, banking and general ledger systems; perform daily collections reconciliations, support treasury cash reporting and resolve variances",
+        "Coordinate with Treasury, Dealer Relations, Accounts Payable and Origination to support funding and cash movement and resolve duplicate, missing and mismatched payments",
+        "Prepare daily journal entries and month-end reconciliations, including fixed assets and prepaid expenses; use SQL data extraction to build reconciliation tools that strengthen reporting accuracy and controls"
+      ]
+    },
+    {
+      "organization": "Sethi Clarity Advisers",
+      "location": "Philadelphia, PA",
+      "title": "Associate Financial Consultant",
+      "date": "September 2025 – December 2025",
+      "bullets": [
+        "Built financial planning models simulating retirement income, net worth accumulation and multi-scenario contribution strategies for client portfolios",
+        "Developed analytical tools, including AI-assisted ones, to evaluate investment allocations and monitor client performance against benchmarks; built an internal financial planning web interface for these models"
+      ]
+    },
+    {
+      "organization": "Temple University, Ambler Campus",
+      "location": "Ambler, PA",
+      "title": "IT Consultant",
+      "date": "January 2025 – 2026",
+      "bullets": [
+        "Developed a Power BI dashboard analyzing visitor traffic and facility utilization to support operational decisions and reporting"
+      ]
+    },
+    {
+      "organization": "Global IME Bank",
+      "location": "Palpa, Nepal",
+      "title": "Customer Relations Intern",
+      "date": "March 2023 – May 2023",
+      "bullets": [
+        "Prepared financial reports and cost summaries informing management decisions on lending terms and pricing; maintained audit-ready client and collateral records"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Private Equity Transaction & Debt Covenant Model",
+      "date": "November 2025 – December 2025",
+      "bullets": [
+        "Built an integrated three-statement model for a $1B dividend recapitalization (term loan and revolver with cash sweep), testing leverage and coverage covenants across five years with bear, base and bull sensitivity analysis"
+      ]
+    },
+    {
+      "name": "CFA Institute Research Challenge — Amazon",
+      "date": "September 2024 – October 2024",
+      "bullets": [
+        "Modeled Amazon’s five-year financials with Python, Bloomberg and Capital IQ; built DCF, comparable-company and real-options valuations and ESG, Porter’s Five Forces and DuPont analyses for an equity research report"
+      ]
+    },
+    {
+      "name": "Derivatives Pricing & Simulation (Python)",
+      "date": "",
+      "bullets": [
+        "Implemented Black-Scholes with Greeks, implied-volatility calibration by bisection and Monte Carlo binomial pricing; reduced pricing error versus Black-Scholes from $0.0069 to $0.0016 by refining the simulation grid"
+      ]
+    }
+  ],
+  "skills": [
+    { "label": "Finance", "value": "Financial modeling, DCF and LBO valuation, financial reporting, reconciliations, variance analysis, treasury and cash management" },
+    { "label": "Technical", "value": "Python (pandas, NumPy, SciPy), SQL, Excel VBA, PowerShell, R, Power BI (DAX), Tableau, Streamlit" },
+    { "label": "Platforms", "value": "Bloomberg Terminal, FactSet, Capital IQ, Sage" }
+  ]
+}

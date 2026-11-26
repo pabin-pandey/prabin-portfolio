@@ -1,41 +1,61 @@
-import type { Metadata } from "next";
-import SiteNav from "@/components/SiteNav";
-import SiteFooter from "@/components/SiteFooter";
-import ProjectsClient from "./ProjectsClient";
+import type { Metadata } from 'next';
+import { PageHead } from '@/components/PageHead';
+import { ProjectRow } from '@/components/ProjectRow';
+import { pageMeta } from '@/lib/seo';
+import { categories, projects } from '@/content/projects';
 
-export const metadata: Metadata = {
-  title: "Projects — Quantitative Finance & AI Analytics | Prabin Pandey",
+export const metadata: Metadata = pageMeta({
+  title: 'Projects & Case Studies',
   description:
-    "Portfolio of quantitative finance projects by Prabin Pandey: PE debt covenant models, Power BI FP&A dashboards, Tableau macro intelligence, and GenAI-augmented financial analytics systems.",
-  alternates: { canonical: "https://www.prabinpandey.com/projects" },
-  openGraph: {
-    title: "Projects — Prabin Pandey",
-    description:
-      "Quantitative financial systems, BI dashboards, and AI-integrated analytics tools built by Prabin Pandey.",
-    url: "https://www.prabinpandey.com/projects",
-  },
-};
+    'Financial modeling, valuation, private equity, derivatives pricing and portfolio analytics projects by Prabin Pandey — Excel models, Python and R notebooks, Power BI and Tableau dashboards, each with a full case study.',
+  path: '/projects',
+});
 
 export default function ProjectsPage() {
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>
-      <SiteNav active="projects" />
+    <>
+      <PageHead
+        crumbs={[{ name: 'Projects', path: '/projects' }]}
+        eyebrow="Projects & case studies"
+        title="Models, research and analytics"
+        lede={`${projects.length} projects across valuation, private equity, derivatives and portfolio analytics. Each case study sets out the objective, method, data, results and limitations.`}
+      >
+        <nav aria-label="Project categories" style={{ marginTop: 'var(--space-5)' }}>
+          <ul className="tags">
+            {categories.map((c) => (
+              <li key={c.id} style={{ padding: 0 }}>
+                <a href={`#${c.id}`} style={{ display: 'inline-block', padding: '4px 12px', textDecoration: 'none' }}>
+                  {c.label}{' '}
+                  <span className="muted">({projects.filter((p) => p.category === c.id).length})</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </PageHead>
 
-      <main className="pt-24 pb-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="mb-10">
-          <p className="text-xs font-bold tracking-[0.2em] uppercase text-indigo-400 mb-3">Portfolio</p>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white mb-4">Projects</h1>
-          <p className="text-lg text-gray-400 leading-relaxed max-w-2xl">
-            Quantitative financial systems, BI dashboards, and AI-integrated analytics tools.
-          </p>
-        </div>
-
-        {/* Interactive search + filter + cards (client component) */}
-        <ProjectsClient />
-      </main>
-
-      <SiteFooter />
-    </div>
+      {categories.map((c) => {
+        const list = projects.filter((p) => p.category === c.id);
+        return (
+          <section key={c.id} id={c.id} className="section" aria-labelledby={`${c.id}-title`}>
+            <div className="container split">
+              <div>
+                <h2 id={`${c.id}-title`} style={{ fontSize: 'var(--step-2)' }}>
+                  {c.label}
+                </h2>
+                <p className="muted" style={{ fontSize: '0.95rem' }}>
+                  {c.blurb}
+                </p>
+              </div>
+              <ul className="project-list">
+                {list.map((p) => (
+                  <ProjectRow key={p.slug} p={p} />
+                ))}
+              </ul>
+            </div>
+          </section>
+        );
+      })}
+    </>
   );
 }

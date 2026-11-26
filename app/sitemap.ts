@@ -1,24 +1,32 @@
-import type { MetadataRoute } from "next";
+import type { MetadataRoute } from 'next';
+import { site } from '@/content/site';
+import { projects } from '@/content/projects';
+import { posts } from '@/content/posts';
 
-const BASE = "https://www.prabinpandey.com";
+export const dynamic = 'force-static';
+
+/** Bump when content changes materially. */
+const UPDATED = '2026-11-26';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date().toISOString();
+  const page = (path: string, priority: number, changeFrequency: 'monthly' | 'yearly' = 'monthly') => ({
+    url: path === '/' ? site.url : `${site.url}${path}`,
+    lastModified: UPDATED,
+    changeFrequency,
+    priority,
+  });
   return [
-    { url: BASE,                                             lastModified: now, changeFrequency: "monthly",  priority: 1.0 },
-    { url: `${BASE}/about`,                                  lastModified: now, changeFrequency: "monthly",  priority: 0.9 },
-    { url: `${BASE}/projects`,                               lastModified: now, changeFrequency: "monthly",  priority: 0.9 },
-    { url: `${BASE}/blog`,                                   lastModified: now, changeFrequency: "weekly",   priority: 0.8 },
-    { url: `${BASE}/contact`,                                lastModified: now, changeFrequency: "yearly",   priority: 0.7 },
-    // Individual project pages
-    { url: `${BASE}/projects/pe-debt-covenant-model`,        lastModified: now, changeFrequency: "monthly",  priority: 0.8 },
-    { url: `${BASE}/projects/campus-operations-analytics`,   lastModified: now, changeFrequency: "monthly",  priority: 0.8 },
-    { url: `${BASE}/projects/global-macro-dashboard`,        lastModified: now, changeFrequency: "monthly",  priority: 0.8 },
-    { url: `${BASE}/projects/genai-finance-system`,          lastModified: now, changeFrequency: "monthly",  priority: 0.8 },
-    // Project category hubs
-    { url: `${BASE}/excel-projects`,                         lastModified: now, changeFrequency: "monthly",  priority: 0.7 },
-    { url: `${BASE}/r-projects`,                             lastModified: now, changeFrequency: "monthly",  priority: 0.7 },
-    // Blog posts
-    { url: `${BASE}/blog/when-the-output-looks-right-but-isnt`, lastModified: "2026-02-25", changeFrequency: "yearly", priority: 0.7 },
+    page('/', 1),
+    page('/about', 0.9),
+    page('/experience', 0.9),
+    page('/research', 0.9),
+    page('/projects', 0.9),
+    page('/education', 0.8),
+    page('/skills', 0.7),
+    page('/resume', 0.8),
+    page('/contact', 0.6, 'yearly'),
+    page('/blog', 0.6),
+    ...projects.map((p) => page(`/projects/${p.slug}`, p.featured ? 0.8 : 0.6)),
+    ...posts.map((p) => ({ ...page(`/blog/${p.slug}`, 0.5, 'yearly'), lastModified: p.date })),
   ];
 }
